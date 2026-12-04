@@ -1482,6 +1482,24 @@ I wish tera aane wala har saal pichhle saal se zyada beautiful ho. Love you so m
       // STEP 6: The Special One (Video Surprise)
       if (state.step === 5) {
         const isEmbedUrl = /^https?:\/\/(drive\.google\.com|www\.youtube\.com|youtube\.com|player\.vimeo\.com)/i.test(state.videoUrl);
+        const videoSources = state.videoUrl === "videos/video.mp4"
+          ? [
+              { src: "videos/video.mp4", type: "video/mp4" },
+              { src: "../videos/video.mp4", type: "video/mp4" },
+              { src: "videos/video.MP4", type: "video/mp4" },
+              { src: "Videos/video.mp4", type: "video/mp4" },
+              { src: "../Videos/video.mp4", type: "video/mp4" }
+            ]
+          : [{ src: state.videoUrl, type: "video/mp4" }];
+
+        const sourcesHtml = videoSources
+          .map((item, idx) => {
+            const isLast = idx === videoSources.length - 1;
+            const onErr = isLast ? ` onerror="showVideoFallback()"` : "";
+            return `<source src="${escapeHtml(item.src)}" type="${item.type}"${onErr} />`;
+          })
+          .join("\n                ");
+
         const videoElementHtml = isEmbedUrl
           ? `<iframe
               src="${escapeHtml(state.videoUrl)}"
@@ -1491,11 +1509,13 @@ I wish tera aane wala har saal pichhle saal se zyada beautiful ho. Love you so m
               loading="lazy">
             </iframe>`
           : `<video
-              src="${escapeHtml(state.videoUrl)}"
+              id="surpriseVideo"
               controls
               playsinline
-              preload="metadata"
+              webkit-playsinline
+              preload="auto"
               title="Happy Birthday ${safeName} Video">
+              ${sourcesHtml}
               Your browser does not support the video tag.
             </video>`;
 
@@ -1515,9 +1535,10 @@ I wish tera aane wala har saal pichhle saal se zyada beautiful ho. Love you so m
               <h1>Happy Birthday, ${safeName} ❤️</h1>
               <p>A little surprise, made with all my love.</p>
 
-              <div class="video-container">
+              <div class="video-container" id="videoContainer">
                 ${videoElementHtml}
               </div>
+              <p id="videoErrorMsg" style="display:none; margin:10px 0 0; font-size:0.82rem; color:#ffb3d1; line-height:1.4;"></p>
 
               <h2>You Will Always Be Special ❤️</h2>
             </div>
@@ -1533,6 +1554,13 @@ I wish tera aane wala har saal pichhle saal se zyada beautiful ho. Love you so m
           </div>
         `;
       }
+    }
+
+    function showVideoFallback() {
+      const msgEl = document.getElementById("videoErrorMsg");
+      if (!msgEl) return;
+      msgEl.style.display = "block";
+      msgEl.textContent = `Video load nahi ho paaya (${state.videoUrl}). Check karein ki "videos/video.mp4" same folder (ya parent folder) mein exact naam se maujood hai aur browser-supported MP4 (H.264) format mein hai.`;
     }
 
     function popBalloon(index) {
