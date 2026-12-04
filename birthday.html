@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday Mahi ❤️ | Birthday Surprise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #fff0f6;
+      --bg-2: #ffe3ec;
+      --bg-3: #f3e8ff;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-border: rgba(255, 255, 255, 0.95);
+      --text-main: #3a1c2e;
+      --text-soft: #7c4d68;
+      --accent: #ff4d8d;
+      --accent-dark: #e03372;
+      --accent-soft: #ffd6e6;
+      --mint: #b8f2e6;
+      --lavender: #e2cfea;
+      --shadow: 0 18px 40px rgba(214, 64, 122, 0.14);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-pill: 999px;
+      --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Vibe Theme Overrides */
+    body[data-vibe="sweet"] {
+      --bg-1: #fff2f7;
+      --bg-2: #ffe5ee;
+      --bg-3: #fff0e5;
+      --accent: #ff5d96;
+      --accent-dark: #db3b75;
+    }
+
+    body[data-vibe="playful"] {
+      --bg-1: #fff0fa;
+      --bg-2: #e7f5ff;
+      --bg-3: #fff9db;
+      --accent: #ff4785;
+      --accent-dark: #d92865;
+    }
+
+    body[data-vibe="deep"] {
+      --bg-1: #fde8f0;
+      --bg-2: #f6d8e8;
+      --bg-3: #ead8f6;
+      --accent: #e62e6e;
+      --accent-dark: #b81952;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(155deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .display-font {
+      font-family: 'Fredoka', cursive, sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    /* Ambient Background Blobs */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(48px);
+      opacity: 0.65;
+      animation: floatBlob 12s ease-in-out infinite alternate;
+    }
+
+    .blob-1 {
+      width: 260px;
+      height: 260px;
+      background: #ffb3d1;
+      top: -60px;
+      left: -60px;
+    }
+
+    .blob-2 {
+      width: 280px;
+      height: 280px;
+      background: #ffd8be;
+      bottom: -70px;
+      right: -70px;
+      animation-delay: -4s;
+    }
+
+    .blob-3 {
+      width: 210px;
+      height: 210px;
+      background: #e3c4ff;
+      top: 42%;
+      right: -60px;
+      animation-delay: -8s;
+    }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(18px, 24px) scale(1.08); }
+    }
+
+    /* App Container */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 490px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: 16px 16px 36px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Navigation Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .mode-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      box-shadow: 0 6px 18px rgba(224, 51, 114, 0.08);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 77, 141, 0.28);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-ghost:active {
+      transform: scale(0.96);
+    }
+
+    /* Card Surface */
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 22px 18px;
+      width: 100%;
+    }
+
+    /* Customization Panel */
+    #customizeView {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeSlideIn 0.4s ease;
+    }
+
+    .studio-header {
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .studio-header h1 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+      color: var(--text-main);
+    }
+
+    .studio-header p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-soft);
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 7px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid #f7c6da;
+      border-radius: 15px;
+      padding: 11px 13px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(255, 77, 141, 0.16);
+    }
+
+    textarea {
+      min-height: 104px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .choice-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .choice-pill {
+      flex: 1 1 auto;
+      min-width: calc(33.33% - 8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px 8px;
+      border-radius: 16px;
+      border: 1.5px solid #f7c6da;
+      background: rgba(255, 255, 255, 0.85);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.22s ease;
+      text-align: center;
+    }
+
+    .choice-pill .emoji {
+      font-size: 1.3rem;
+      line-height: 1;
+    }
+
+    .choice-pill.active {
+      background: linear-gradient(135deg, #ff6ba1, var(--accent));
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(255, 77, 141, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 15px 22px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, #ff6ba1 0%, var(--accent) 55%, var(--accent-dark) 100%);
+      box-shadow: 0 12px 26px rgba(224, 51, 114, 0.32);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 14px 30px rgba(224, 51, 114, 0.38);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-special {
+      width: 100%;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 15px 22px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, #7928ca 0%, #ff0080 50%, #ff4d8d 100%);
+      box-shadow: 0 12px 28px rgba(255, 0, 128, 0.35);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+      animation: pulseGlow 2.5s infinite;
+    }
+
+    .btn-special::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(60deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transform: rotate(30deg);
+      animation: shimmerBtn 3s infinite linear;
+    }
+
+    @keyframes shimmerBtn {
+      0% { transform: translateX(-100%) rotate(30deg); }
+      100% { transform: translateX(100%) rotate(30deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 10px 24px rgba(255, 0, 128, 0.32); }
+      50% { box-shadow: 0 12px 32px rgba(255, 0, 128, 0.55); }
+    }
+
+    .btn-special:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      border: 1.5px solid #f5b5ce;
+      border-radius: var(--radius-pill);
+      padding: 12px 18px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: rgba(255, 255, 255, 0.9);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.97);
+    }
+
+    /* Preview Experience Mode */
+    #previewView {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .progress-bar-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .progress-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 77, 141, 0.24);
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dot.active {
+      width: 26px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(255, 77, 141, 0.45);
+    }
+
+    .dot.done {
+      background: #ff8fb8;
+    }
+
+    .stage-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 18px;
+      animation: fadeSlideIn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Mascot Animation */
+    .mascot-stage {
+      font-size: 3.5rem;
+      line-height: 1;
+      margin-bottom: 12px;
+      animation: gentleBounce 2.6s ease-in-out infinite;
+      filter: drop-shadow(0 8px 14px rgba(255, 77, 141, 0.18));
+    }
+
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+
+    .date-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      margin: 0 0 10px;
+      font-size: 1.85rem;
+      line-height: 1.2;
+      color: var(--text-main);
+    }
+
+    .hero-subtitle {
+      margin: 0 0 20px;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--text-soft);
+      max-width: 350px;
+    }
+
+    /* STEP 2: Balloons Grid */
+    .balloons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      width: 100%;
+      margin: 8px 0 18px;
+    }
+
+    .balloon-slot {
+      min-height: 136px;
+      background: rgba(255, 245, 250, 0.88);
+      border: 1.5px dashed #f8b4cf;
+      border-radius: 22px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.3s ease;
+      position: relative;
+    }
+
+    .balloon-slot:active {
+      transform: scale(0.95);
+    }
+
+    .balloon-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: balloonFloat 2.8s ease-in-out infinite;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .balloon-slot:nth-child(2) .balloon-visual { animation-delay: -0.7s; }
+    .balloon-slot:nth-child(3) .balloon-visual { animation-delay: -1.4s; }
+    .balloon-slot:nth-child(4) .balloon-visual { animation-delay: -2.1s; }
+
+    @keyframes balloonFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .balloon-bulb {
+      width: 64px;
+      height: 76px;
+      border-radius: 50% 50% 46% 46% / 54% 54% 44% 44%;
+      position: relative;
+      box-shadow: inset -8px -10px 18px rgba(0, 0, 0, 0.08), 0 8px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .balloon-bulb::before {
+      content: "";
+      position: absolute;
+      top: 13px;
+      left: 14px;
+      width: 14px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      transform: rotate(-22deg);
+    }
+
+    .balloon-bulb::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-bottom: 7px solid currentColor;
+      color: inherit;
+    }
+
+    .balloon-string {
+      width: 1.5px;
+      height: 20px;
+      background: rgba(124, 77, 104, 0.35);
+      margin-top: 4px;
+    }
+
+    .balloon-msg {
+      display: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.4;
+      animation: popReveal 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .balloon-slot.popped {
+      background: #fff;
+      border-style: solid;
+      border-color: #ff8fb8;
+      cursor: default;
+      box-shadow: 0 8px 20px rgba(255, 77, 141, 0.12);
+    }
+
+    .balloon-slot.popped .balloon-visual {
+      display: none;
+    }
+
+    .balloon-slot.popped .balloon-msg {
+      display: block;
+    }
+
+    @keyframes popReveal {
+      0% { opacity: 0; transform: scale(0.5); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* STEP 3: Birthday Cake */
+    .cake-wrapper {
+      position: relative;
+      width: 210px;
+      height: 185px;
+      margin: 10px auto 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .candle-area {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: -4px;
+      z-index: 3;
+    }
+
+    .flame {
+      width: 18px;
+      height: 28px;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      background: radial-gradient(circle at 50% 70%, #fff176 15%, #ff9800 62%, #ff3d00 100%);
+      box-shadow: 0 0 18px #ffb300, 0 0 32px rgba(255, 145, 0, 0.7);
+      animation: flicker 0.22s infinite alternate;
+      transform-origin: bottom center;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .flame.blown {
+      opacity: 0;
+      transform: scale(0.2) translateY(-10px);
+      animation: none;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-3deg); }
+      100% { transform: scale(1.08, 0.95) rotate(3deg); }
+    }
+
+    .smoke {
+      position: absolute;
+      top: -12px;
+      font-size: 1.1rem;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .smoke.show {
+      animation: smokeRise 1.4s ease-out forwards;
+    }
+
+    @keyframes smokeRise {
+      0% { opacity: 0.85; transform: translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-34px) scale(1.3); }
+    }
+
+    .candle-stick {
+      width: 14px;
+      height: 44px;
+      border-radius: 6px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #fff,
+        #fff 6px,
+        #ff6ba1 6px,
+        #ff6ba1 12px
+      );
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .cake-tier-top {
+      width: 146px;
+      height: 52px;
+      border-radius: 18px 18px 8px 8px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .cake-tier-bottom {
+      width: 186px;
+      height: 62px;
+      border-radius: 14px 14px 20px 20px;
+      margin-top: -2px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .cake-plate {
+      width: 214px;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f8f9fa, #e9ecef, #f8f9fa);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+      margin-top: 2px;
+    }
+
+    /* Cake Flavors */
+    .cake-style-strawberry .cake-tier-top {
+      background: linear-gradient(180deg, #ff85b3 0%, #ff5c98 100%);
+      color: #fff;
+    }
+    .cake-style-strawberry .cake-tier-bottom {
+      background: linear-gradient(180deg, #ffd1e3 0%, #ffa8cb 100%);
+    }
+
+    .cake-style-galaxy .cake-tier-top {
+      background: linear-gradient(135deg, #2b1e5a 0%, #5c2d91 55%, #9d4edd 100%);
+      color: #fff3b0;
+    }
+    .cake-style-galaxy .cake-tier-bottom {
+      background: linear-gradient(135deg, #1d1440 0%, #3c1e70 60%, #7209b7 100%);
+    }
+
+    .cake-style-matcha .cake-tier-top {
+      background: linear-gradient(180deg, #b7e4c7 0%, #8fd3a8 100%);
+      color: #1b4332;
+    }
+    .cake-style-matcha .cake-tier-bottom {
+      background: linear-gradient(180deg, #fff5e4 0%, #ffe3c2 100%);
+    }
+
+    .cake-style-caramel .cake-tier-top {
+      background: linear-gradient(180deg, #e6a15c 0%, #c97b36 100%);
+      color: #fff;
+    }
+    .cake-style-caramel .cake-tier-bottom {
+      background: linear-gradient(180deg, #7f4f24 0%, #582f0e 100%);
+    }
+
+    .wish-status {
+      min-height: 26px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 14px;
+    }
+
+    /* STEP 4: Bouquet & Trait Bubbles */
+    .bouquet-arena {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      min-height: 280px;
+      margin: 8px auto 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .bubbles-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      z-index: 2;
+    }
+
+    .trait-bubble {
+      background: #fff;
+      border: 1.5px solid #ff9ec2;
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 8px 18px rgba(255, 77, 141, 0.14);
+      animation: bubbleBob 3s ease-in-out infinite;
+    }
+
+    .trait-bubble:nth-child(2) { animation-delay: -0.9s; }
+    .trait-bubble:nth-child(3) { animation-delay: -1.8s; }
+
+    @keyframes bubbleBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .bouquet-center {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 15%, #ffe0ec 85%);
+      border: 2px solid #fff;
+      box-shadow: 0 12px 28px rgba(224, 51, 114, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.6rem;
+      animation: gentleBounce 3.2s ease-in-out infinite;
+    }
+
+    .wish-bubbles-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .wish-chip {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #f7c6da;
+      border-radius: 14px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    /* STEP 5: Heartfelt Letter */
+    .letter-box {
+      width: 100%;
+      background: #fff9fc;
+      border: 1.5px solid #ffc2d9;
+      border-radius: 22px;
+      padding: 22px 18px;
+      text-align: left;
+      box-shadow: inset 0 2px 10px rgba(255, 77, 141, 0.06);
+      margin-bottom: 16px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .letter-greeting {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      color: var(--accent-dark);
+      margin: 0 0 10px;
+    }
+
+    .letter-body {
+      margin: 0 0 14px;
+      font-size: 0.94rem;
+      line-height: 1.68;
+      color: var(--text-main);
+      white-space: pre-line;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .letter-sign {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      text-align: right;
+    }
+
+    /* STEP 6: The Special Video Section */
+    .birthday-surprise {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      padding: 24px 12px;
+      border-radius: 24px;
+      background: radial-gradient(circle at top, rgba(255, 105, 180, 0.22), rgba(18, 12, 22, 0.94) 75%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      isolation: isolate;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      margin-bottom: 16px;
+    }
+
+    .birthday-surprise .bs-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      text-align: center;
+      padding: 12px 6px;
+    }
+
+    .birthday-surprise h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.45rem, 4vw, 2.1rem);
+      line-height: 1.2;
+      color: #ffe6f2;
+      text-shadow: 0 0 16px rgba(255, 105, 180, 0.55);
+    }
+
+    .birthday-surprise p {
+      margin: 0 0 16px;
+      font-size: clamp(0.88rem, 2.6vw, 1.05rem);
+      color: #ffd1e8;
+    }
+
+    .birthday-surprise .video-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #120b16;
+      border: 1.5px solid rgba(255, 158, 205, 0.5);
+      box-shadow:
+        0 0 24px rgba(255, 92, 170, 0.35),
+        0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .birthday-surprise .video-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .birthday-surprise h2 {
+      margin: 18px 0 0;
+      font-size: clamp(1.05rem, 2.8vw, 1.25rem);
+      font-weight: 600;
+      color: #ff9ecd;
+      text-shadow: 0 0 12px rgba(255, 105, 180, 0.4);
+    }
+
+    .birthday-surprise .bs-hearts {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .birthday-surprise .bs-hearts span {
+      position: absolute;
+      bottom: -30px;
+      opacity: 0;
+      animation: bsFloatUp 6.5s linear infinite;
+    }
+
+    .birthday-surprise .bs-hearts span:nth-child(1) { left: 10%; font-size: 18px; animation-delay: 0s; }
+    .birthday-surprise .bs-hearts span:nth-child(2) { left: 28%; font-size: 22px; animation-delay: 1.5s; }
+    .birthday-surprise .bs-hearts span:nth-child(3) { left: 50%; font-size: 19px; animation-delay: 3s; }
+    .birthday-surprise .bs-hearts span:nth-child(4) { left: 72%; font-size: 23px; animation-delay: 4.5s; }
+    .birthday-surprise .bs-hearts span:nth-child(5) { left: 88%; font-size: 18px; animation-delay: 2.2s; }
+
+    @keyframes bsFloatUp {
+      0% {
+        transform: translateY(0) scale(0.85);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.7;
+      }
+      80% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(-460px) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    /* Confetti Shower */
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -16px;
+      border-radius: 3px;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-10px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(105vh) rotate(540deg);
+        opacity: 0;
+      }
+    }
+
+    .stage-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body data-vibe="sweet">
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="mode-badge" id="modeBadge">
+        <span>🎀</span>
+        <span id="modeBadgeText">Step 1 of 6</span>
+      </div>
+      <button type="button" class="btn-ghost" id="topToggleBtn" onclick="toggleMode()">
+        ✏️ Edit
+      </button>
+    </header>
+
+    <!-- CUSTOMIZATION PANEL (STUDIO) -->
+    <main id="customizeView">
+      <div class="studio-header">
+        <h1>Craft a Birthday Surprise</h1>
+        <p>Personalize every detail and preview the gift flow on mobile.</p>
+      </div>
+
+      <section class="glass-card">
+        <div class="field-group">
+          <label class="field-label" for="recipientName">Recipient's Name</label>
+          <input type="text" id="recipientName" value="Mahi" maxlength="32" placeholder="e.g., Mahi" />
+        </div>
+
+        <div class="field-group row-2">
+          <div>
+            <label class="field-label" for="birthMonth">Birthday Month</label>
+            <select id="birthMonth">
+              <option value="January">January</option>
+              <option value="February">February</option>
+              <option value="March">March</option>
+              <option value="April">April</option>
+              <option value="May">May</option>
+              <option value="June">June</option>
+              <option value="July">July</option>
+              <option value="August">August</option>
+              <option value="September">September</option>
+              <option value="October">October</option>
+              <option value="November" selected>November</option>
+              <option value="December">December</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="birthDay">Birthday Day</label>
+            <input type="number" id="birthDay" value="23" min="1" max="31" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="cakeStyle">Cake Style</label>
+          <select id="cakeStyle">
+            <option value="strawberry" selected>🍓 Strawberry Princess</option>
+            <option value="galaxy">🌌 Galaxy Classic</option>
+            <option value="matcha">🍵 Matcha Cream Cloud</option>
+            <option value="caramel">🍮 Caramel Velvet</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">3 Bond Traits</label>
+          <div class="row-3">
+            <input type="text" id="trait1" value="Sweet" maxlength="18" placeholder="Trait 1" />
+            <input type="text" id="trait2" value="Loyal" maxlength="18" placeholder="Trait 2" />
+            <input type="text" id="trait3" value="My rock" maxlength="18" placeholder="Trait 3" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Vibe</label>
+          <div class="choice-pills" id="vibeGroup">
+            <button type="button" class="choice-pill active" data-value="sweet" onclick="selectOption('vibe', 'sweet', this)">
+              <span class="emoji">🌸</span>
+              <span>Sweet &amp; Warm</span>
+            </button>
+            <button type="button" class="choice-pill" data-value="playful" onclick="selectOption('vibe', 'playful', this)">
+              <span class="emoji">🎉</span>
+              <span>Fun &amp; Playful</span>
+            </button>
+            <button type="button" class="choice-pill" data-value="deep" onclick="selectOption('vibe', 'deep', this)">
+              <span class="emoji">💖</span>
+              <span>Deep Love</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Cute Mascot</label>
+          <div class="choice-pills" id="mascotGroup">
+            <button type="button" class="choice-pill active" data-value="bunny" onclick="selectOption('mascot', 'bunny', this)">
+              <span class="emoji">🐰</span>
+              <span>Bunny</span>
+            </button>
+            <button type="button" class="choice-pill" data-value="kitty" onclick="selectOption('mascot', 'kitty', this)">
+              <span class="emoji">🐱</span>
+              <span>Kitty</span>
+            </button>
+            <button type="button" class="choice-pill" data-value="teddy" onclick="selectOption('mascot', 'teddy', this)">
+              <span class="emoji">🧸</span>
+              <span>Teddy</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="heartfeltLetter">Heartfelt Letter</label>
+          <textarea id="heartfeltLetter" placeholder="Write your birthday letter...">Every moment with you brings so much warmth, laughter, and light into my life. Thank you for always being yourself and making ordinary days feel special. May this new year bring you endless smiles, peace, and every dream you've been quietly wishing for. You will always be special to me! ❤️</textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="videoUrl">Surprise Video Link (Google Drive / Embed URL)</label>
+          <input type="text" id="videoUrl" value="https://drive.google.com/file/d/15qr8DiWKFMhdAUzJ0caXTIZxNj7-elYd/preview" placeholder="Video Embed URL" />
+        </div>
+      </section>
+
+      <button type="button" class="btn-primary" onclick="startPreview()">
+        <span>✨ Launch Surprise Flow</span>
+        <span>→</span>
+      </button>
+    </main>
+
+    <!-- STEP-BY-STEP PREVIEW EXPERIENCE -->
+    <section id="previewView" aria-live="polite">
+      <div class="progress-bar-container">
+        <div class="progress-dots" id="progressDots"></div>
+      </div>
+      <div class="glass-card stage-card" id="stageContainer"></div>
+    </section>
+  </div>
+
+  <script>
+    const state = {
+      name: "Mahi",
+      month: "November",
+      day: "23",
+      cakeStyle: "strawberry",
+      traits: ["Sweet", "Loyal", "My rock"],
+      vibe: "sweet",
+      mascot: "bunny",
+      letter: "",
+      videoUrl: "https://drive.google.com/file/d/15qr8DiWKFMhdAUzJ0caXTIZxNj7-elYd/preview",
+      step: 0, // 0: Are You Excited, 1: Balloons, 2: Cake, 3: Bouquet, 4: Letter, 5: The Special One
+      poppedBalloons: [false, false, false, false],
+      candleBlown: false
+    };
+
+    const MASCOT_EMOJI = {
+      bunny: "🐰",
+      kitty: "🐱",
+      teddy: "🧸"
+    };
+
+    const VIBE_COPY = {
+      sweet: {
+        badge: "Sweet & Warm",
+        intro: "Wrapped in soft pastel warmth and gentle birthday wishes just for you.",
+        signOff: "With all my warmest wishes & love,"
+      },
+      playful: {
+        badge: "Fun & Playful",
+        intro: "Packed with pops, sparkles, sweet treats, and good vibes from start to finish!",
+        signOff: "Cheers to more laughs and adventures ahead,"
+      },
+      deep: {
+        badge: "Deep Love",
+        intro: "A little corner of my heart made to celebrate how much you mean to me.",
+        signOff: "Forever grateful for you in my life,"
+      }
+    };
+
+    const CAKE_LABELS = {
+      strawberry: "🍓 Strawberry Princess",
+      galaxy: "🌌 Galaxy Classic",
+      matcha: "🍵 Matcha Cream Cloud",
+      caramel: "🍮 Caramel Velvet"
+    };
+
+    const BALLOON_COLORS = ["#ff6ba1", "#ffb703", "#9b5de5", "#00bbf9"];
+
+    function getBalloonMessages(name) {
+      return [
+        `You bring bright energy and warmth wherever you go, ${name}! ✨`,
+        "Here's to big laughs, cozy days, and zero stress! 🌸",
+        "Every chapter ahead of you is going to shine so bright! 🌟",
+        `Today is all about celebrating awesome and precious you, ${name}! 🎂`
+      ];
+    }
+
+    function selectOption(type, value, btnEl) {
+      state[type] = value;
+      const parentId = type === "vibe" ? "vibeGroup" : "mascotGroup";
+      document.querySelectorAll(`#${parentId} .choice-pill`).forEach(el => {
+        el.classList.toggle("active", el === btnEl);
+      });
+      if (type === "vibe") {
+        document.body.setAttribute("data-vibe", value);
+      }
+    }
+
+    function syncFormToState() {
+      const rawName = document.getElementById("recipientName").value.trim();
+      state.name = rawName || "Mahi";
+      state.month = document.getElementById("birthMonth").value;
+      const rawDay = parseInt(document.getElementById("birthDay").value, 10);
+      state.day = Number.isFinite(rawDay) && rawDay >= 1 && rawDay <= 31 ? String(rawDay) : "23";
+      state.cakeStyle = document.getElementById("cakeStyle").value;
+
+      const t1 = document.getElementById("trait1").value.trim() || "Sweet";
+      const t2 = document.getElementById("trait2").value.trim() || "Loyal";
+      const t3 = document.getElementById("trait3").value.trim() || "My rock";
+      state.traits = [t1, t2, t3];
+
+      const rawLetter = document.getElementById("heartfeltLetter").value.trim();
+      state.letter = rawLetter || `Every moment with you brings so much warmth, laughter, and light into my life. Thank you for always being yourself and making ordinary days feel special. May this new year bring you endless smiles, peace, and every dream you've been quietly wishing for. You will always be special to me! ❤️`;
+
+      const rawVideoUrl = document.getElementById("videoUrl").value.trim();
+      if (rawVideoUrl) {
+        state.videoUrl = rawVideoUrl;
+      }
+
+      document.body.setAttribute("data-vibe", state.vibe);
+    }
+
+    function startPreview() {
+      syncFormToState();
+      state.step = 0;
+      state.poppedBalloons = [false, false, false, false];
+      state.candleBlown = false;
+
+      document.getElementById("customizeView").style.display = "none";
+      document.getElementById("previewView").style.display = "flex";
+      document.getElementById("topToggleBtn").textContent = "✏️ Edit";
+
+      renderProgressDots();
+      renderStep();
+      launchConfetti(28);
+    }
+
+    function backToCustomize() {
+      document.getElementById("previewView").style.display = "none";
+      document.getElementById("customizeView").style.display = "flex";
+      document.getElementById("modeBadgeText").textContent = "Surprise Studio";
+      document.getElementById("topToggleBtn").textContent = "✨ See Preview";
+    }
+
+    function toggleMode() {
+      const isPreview = document.getElementById("previewView").style.display === "flex";
+      if (isPreview) {
+        backToCustomize();
+      } else {
+        startPreview();
+      }
+    }
+
+    function goToStep(stepIndex) {
+      state.step = stepIndex;
+      renderProgressDots();
+      renderStep();
+      if (stepIndex === 5) {
+        launchConfetti(45);
+      }
+    }
+
+    function renderProgressDots() {
+      const dotsEl = document.getElementById("progressDots");
+      dotsEl.innerHTML = "";
+      const stepNames = [
+        "1. Are You Excited?",
+        "2. Tap All Balloons",
+        "3. Make a Wish & Blow",
+        "4. See Your Bouquet",
+        "5. Open Letter From My Heart",
+        "6. Special One"
+      ];
+      for (let i = 0; i < 6; i++) {
+        const dot = document.createElement("span");
+        dot.className = "dot" + (i === state.step ? " active" : i < state.step ? " done" : "");
+        dot.title = stepNames[i];
+        dot.onclick = () => goToStep(i);
+        dotsEl.appendChild(dot);
+      }
+      document.getElementById("modeBadgeText").textContent = `Step ${state.step + 1} of 6`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderStep() {
+      const container = document.getElementById("stageContainer");
+      container.style.animation = "none";
+      void container.offsetWidth;
+      container.style.animation = "fadeSlideIn 0.42s cubic-bezier(0.22, 1, 0.36, 1)";
+
+      const mascot = MASCOT_EMOJI[state.mascot] || "🐰";
+      const safeName = escapeHtml(state.name);
+      const safeDate = `${escapeHtml(state.month)} ${escapeHtml(state.day)}`;
+
+      // STEP 1: Are You Excited?
+      if (state.step === 0) {
+        container.innerHTML = `
+          <div class="mascot-stage">${mascot}</div>
+          <div class="date-tag">🎂 Special Day • ${safeDate}</div>
+          <h2 class="hero-title">Happy Birthday, ${safeName}!</h2>
+          <p class="hero-subtitle">${escapeHtml(VIBE_COPY[state.vibe].intro)}</p>
+          <div class="stage-actions">
+            <button type="button" class="btn-primary" onclick="goToStep(1)">
+              Are you excited for what's next? Yes 💖
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // STEP 2: Tap All Balloons
+      if (state.step === 1) {
+        const messages = getBalloonMessages(safeName);
+        const poppedCount = state.poppedBalloons.filter(Boolean).length;
+        const balloonsHtml = state.poppedBalloons.map((isPopped, idx) => `
+          <div class="balloon-slot ${isPopped ? "popped" : ""}" onclick="popBalloon(${idx})" role="button" tabindex="0" aria-label="Balloon ${idx + 1}">
+            <div class="balloon-visual">
+              <div class="balloon-bulb" style="background:${BALLOON_COLORS[idx]}; color:${BALLOON_COLORS[idx]};"></div>
+              <div class="balloon-string"></div>
+            </div>
+            <div class="balloon-msg">${escapeHtml(messages[idx])}</div>
+          </div>
+        `).join("");
+
+        container.innerHTML = `
+          <div class="date-tag">🎈 Step 2 of 6 • Pop the Balloons</div>
+          <h2 class="hero-title">Tap All 4 Balloons</h2>
+          <p class="hero-subtitle">Each balloon holds a little birthday note for ${safeName} (${poppedCount}/4 popped).</p>
+          <div class="balloons-grid">${balloonsHtml}</div>
+          <div class="stage-actions">
+            <button type="button" class="btn-primary" onclick="goToStep(2)">
+              ${poppedCount === 4 ? "Next: Make a Wish 🎂 →" : "Continue to Cake →"}
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // STEP 3: Make a Wish and Blow
+      if (state.step === 2) {
+        const cakeClass = `cake-style-${state.cakeStyle}`;
+        const cakeName = CAKE_LABELS[state.cakeStyle] || "Birthday Cake";
+        container.innerHTML = `
+          <div class="date-tag">🕯️ Step 3 of 6 • ${escapeHtml(cakeName)}</div>
+          <h2 class="hero-title">Make a Wish &amp; Blow</h2>
+          <p class="hero-subtitle">Close your eyes, picture your favourite wish, and blow out the candle.</p>
+          <div class="cake-wrapper ${cakeClass}">
+            <div class="candle-area">
+              <div class="smoke ${state.candleBlown ? "show" : ""}">💨</div>
+              <div class="flame ${state.candleBlown ? "blown" : ""}" id="cakeFlame"></div>
+              <div class="candle-stick"></div>
+            </div>
+            <div class="cake-tier-top">✨ ${safeName} ✨</div>
+            <div class="cake-tier-bottom"></div>
+            <div class="cake-plate"></div>
+          </div>
+          <div class="wish-status" id="wishStatus">
+            ${state.candleBlown ? "✨ Wish sent into the universe!" : "Tap the button below to blow out the candle"}
+          </div>
+          <div class="stage-actions">
+            ${!state.candleBlown
+              ? `<button type="button" class="btn-primary" onclick="blowOutCandle()">💨 Blow Out Candle</button>`
+              : `<button type="button" class="btn-primary" onclick="goToStep(3)">See Your Bouquet 💐 →</button>`
+            }
+          </div>
+        `;
+        return;
+      }
+
+      // STEP 4: See Your Bouquet
+      if (state.step === 3) {
+        const traitsHtml = state.traits.map(trait => `
+          <span class="trait-bubble">✦ ${escapeHtml(trait)}</span>
+        `).join("");
+
+        container.innerHTML = `
+          <div class="date-tag">💐 Step 4 of 6 • Why You're So Special</div>
+          <h2 class="hero-title">A Bouquet for ${safeName}</h2>
+          <p class="hero-subtitle">Surrounded by the special traits that make our bond unforgettable.</p>
+          <div class="bouquet-arena">
+            <div class="bubbles-row">${traitsHtml}</div>
+            <div class="bouquet-center" aria-label="Rose bouquet">🌹</div>
+            <div class="wish-bubbles-grid">
+              <div class="wish-chip">🌷 Endless good days</div>
+              <div class="wish-chip">✨ Radiant confidence</div>
+              <div class="wish-chip">☀️ Warmest memories</div>
+              <div class="wish-chip">💫 Dreams coming true</div>
+            </div>
+          </div>
+          <div class="stage-actions">
+            <button type="button" class="btn-primary" onclick="goToStep(4)">
+              Open Letter From My Heart 💌 →
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // STEP 5: Open Letter From My Heart (With Celebrate Again & See The Special One)
+      if (state.step === 4) {
+        container.innerHTML = `
+          <div class="date-tag">💌 Step 5 of 6 • From My Heart</div>
+          <h2 class="hero-title">A Message For You</h2>
+          <div class="letter-box">
+            <p class="letter-greeting">Dear ${safeName},</p>
+            <p class="letter-body">${escapeHtml(state.letter)}</p>
+            <p class="letter-sign">${escapeHtml(VIBE_COPY[state.vibe].signOff)}<br/>${mascot} ${safeDate}</p>
+          </div>
+          <div class="stage-actions">
+            <button type="button" class="btn-primary" onclick="launchConfetti(45)">
+              🎉 Celebrate It Again!
+            </button>
+            <button type="button" class="btn-special" onclick="goToStep(5)">
+              <span>🎬 See The Special One</span>
+              <span>❤️ ✨</span>
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // STEP 6: The Special One (Video Surprise)
+      if (state.step === 5) {
+        container.innerHTML = `
+          <div class="date-tag">🎬 Step 6 of 6 • The Special One</div>
+          
+          <section class="birthday-surprise" aria-label="Birthday Surprise Video">
+            <div class="bs-hearts" aria-hidden="true">
+              <span>❤️</span>
+              <span>💗</span>
+              <span>💖</span>
+              <span>💕</span>
+              <span>❤️</span>
+            </div>
+
+            <div class="bs-card">
+              <h1>Happy Birthday, ${safeName} ❤️</h1>
+              <p>A little surprise, made with all my love.</p>
+
+              <div class="video-container">
+                <iframe
+                  src="${escapeHtml(state.videoUrl)}"
+                  title="Happy Birthday ${safeName} Video"
+                  allow="encrypted-media"
+                  allowfullscreen
+                  loading="lazy">
+                </iframe>
+              </div>
+
+              <h2>You Will Always Be Special ❤️</h2>
+            </div>
+          </section>
+
+          <div class="stage-actions">
+            <button type="button" class="btn-primary" onclick="launchConfetti(55)">
+              🎉 Celebrate It Once More!
+            </button>
+            <button type="button" class="btn-secondary" onclick="goToStep(0)">
+              ↺ Replay From Start
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    function popBalloon(index) {
+      if (state.poppedBalloons[index]) return;
+      state.poppedBalloons[index] = true;
+      launchConfetti(14);
+      renderStep();
+    }
+
+    function blowOutCandle() {
+      if (state.candleBlown) return;
+      state.candleBlown = true;
+      launchConfetti(36);
+      renderStep();
+    }
+
+    function launchConfetti(count = 26) {
+      const layer = document.getElementById("confettiLayer");
+      const colors = ["#ff4d8d", "#ff9ebb", "#ffd166", "#c77dff", "#72efdd", "#ff007f"];
+
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti-piece";
+        const size = 7 + Math.random() * 8;
+        piece.style.width = `${size}px`;
+        piece.style.height = `${size * (0.65 + Math.random() * 0.6)}px`;
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.background = colors[i % colors.length];
+        piece.style.animationDuration = `${1.8 + Math.random() * 1.5}s`;
+        piece.style.animationDelay = `${Math.random() * 0.22}s`;
+        layer.appendChild(piece);
+
+        setTimeout(() => {
+          piece.remove();
+        }, 3500);
+      }
+    }
+
+    // Initialize in interactive preview mode on load
+    window.addEventListener("DOMContentLoaded", () => {
+      syncFormToState();
+      startPreview();
+    });
+  </script>
+</body>
+</html>
