@@ -945,11 +945,14 @@
         0 12px 28px rgba(0, 0, 0, 0.45);
     }
 
-    .birthday-surprise .video-container iframe {
+    .birthday-surprise .video-container iframe,
+    .birthday-surprise .video-container video {
       width: 100%;
       height: 100%;
       border: 0;
       display: block;
+      background: #120b16;
+      object-fit: contain;
     }
 
     .birthday-surprise h2 {
@@ -1078,13 +1081,13 @@
               <option value="August">August</option>
               <option value="September">September</option>
               <option value="October">October</option>
-              <option value="November" selected>November</option>
-              <option value="December">December</option>
+              <option value="November">November</option>
+              <option value="December" selected>December</option>
             </select>
           </div>
           <div>
             <label class="field-label" for="birthDay">Birthday Day</label>
-            <input type="number" id="birthDay" value="23" min="1" max="31" />
+            <input type="number" id="birthDay" value="19" min="1" max="31" />
           </div>
         </div>
 
@@ -1145,12 +1148,20 @@
 
         <div class="field-group">
           <label class="field-label" for="heartfeltLetter">Heartfelt Letter</label>
-          <textarea id="heartfeltLetter" placeholder="Write your birthday letter...">Every moment with you brings so much warmth, laughter, and light into my life. Thank you for always being yourself and making ordinary days feel special. May this new year bring you endless smiles, peace, and every dream you've been quietly wishing for. You will always be special to me! ❤️</textarea>
+          <textarea id="heartfeltLetter" placeholder="Write your birthday letter...">Happy Birthday Mahi! ❤️🥹
+
+Pata hai, tere liye kya likhu ye samajh nahi aa raha, kyunki tu mere liye kitni special hai ye shabdon mein batana thoda mushkil hai. Bas itna jaanta hoon ki teri smile mere liye bahut मायने rakhti hai. Tera khush rehna, tere dreams poore hona aur tujhe life ki har woh khushi milna jo tu deserve karti hai, yahi dil se chahta hoon.
+
+Kabhi tujhe tang karta hoon, kabhi gussa dila deta hoon, kabhi apni baaton se pareshaan bhi kar deta hoon, par mere dil mein tere liye jo pyaar aur care hai na, woh kabhi kam nahi hogi. Tu hamesha aise hi haste rehna, apni cute si smile kabhi mat khona. Teri har chhoti-badi khushi mere liye important hai.
+
+Aur haan, chahe kitni bhi nok-jhok ho, main chahta hoon ki tere har birthday par tere chehre par ek pyari si smile ho aur tujhe ye ehsaas ho ki tu kitni special hai.
+
+I wish tera aane wala har saal pichhle saal se zyada beautiful ho. Love you so much, Mahi! ❤️🫶🏻</textarea>
         </div>
 
         <div class="field-group">
-          <label class="field-label" for="videoUrl">Surprise Video Link (Google Drive / Embed URL)</label>
-          <input type="text" id="videoUrl" value="https://drive.google.com/file/d/15qr8DiWKFMhdAUzJ0caXTIZxNj7-elYd/preview" placeholder="Video Embed URL" />
+          <label class="field-label" for="videoUrl">Surprise Video Path (videos/ folder or Embed URL)</label>
+          <input type="text" id="videoUrl" value="videos/video.mp4" placeholder="e.g., videos/video.mp4" />
         </div>
       </section>
 
@@ -1172,14 +1183,14 @@
   <script>
     const state = {
       name: "Mahi",
-      month: "November",
-      day: "23",
+      month: "December",
+      day: "19",
       cakeStyle: "strawberry",
       traits: ["Sweet", "Loyal", "My rock"],
       vibe: "sweet",
       mascot: "bunny",
       letter: "",
-      videoUrl: "https://drive.google.com/file/d/15qr8DiWKFMhdAUzJ0caXTIZxNj7-elYd/preview",
+      videoUrl: "videos/video.mp4",
       step: 0, // 0: Are You Excited, 1: Balloons, 2: Cake, 3: Bouquet, 4: Letter, 5: The Special One
       poppedBalloons: [false, false, false, false],
       candleBlown: false
@@ -1243,7 +1254,7 @@
       state.name = rawName || "Mahi";
       state.month = document.getElementById("birthMonth").value;
       const rawDay = parseInt(document.getElementById("birthDay").value, 10);
-      state.day = Number.isFinite(rawDay) && rawDay >= 1 && rawDay <= 31 ? String(rawDay) : "23";
+      state.day = Number.isFinite(rawDay) && rawDay >= 1 && rawDay <= 31 ? String(rawDay) : "19";
       state.cakeStyle = document.getElementById("cakeStyle").value;
 
       const t1 = document.getElementById("trait1").value.trim() || "Sweet";
@@ -1252,7 +1263,7 @@
       state.traits = [t1, t2, t3];
 
       const rawLetter = document.getElementById("heartfeltLetter").value.trim();
-      state.letter = rawLetter || `Every moment with you brings so much warmth, laughter, and light into my life. Thank you for always being yourself and making ordinary days feel special. May this new year bring you endless smiles, peace, and every dream you've been quietly wishing for. You will always be special to me! ❤️`;
+      state.letter = rawLetter || `Happy Birthday Mahi! ❤️🥹\n\nPata hai, tere liye kya likhu ye samajh nahi aa raha, kyunki tu mere liye kitni special hai ye shabdon mein batana thoda mushkil hai. Bas itna jaanta hoon ki teri smile mere liye bahut मायने rakhti hai. Tera khush rehna, tere dreams poore hona aur tujhe life ki har woh khushi milna jo tu deserve karti hai, yahi dil se chahta hoon.\n\nKabhi tujhe tang karta hoon, kabhi gussa dila deta hoon, kabhi apni baaton se pareshaan bhi kar deta hoon, par mere dil mein tere liye jo pyaar aur care hai na, woh kabhi kam nahi hogi. Tu hamesha aise hi haste rehna, apni cute si smile kabhi mat khona. Teri har chhoti-badi khushi mere liye important hai.\n\nAur haan, chahe kitni bhi nok-jhok ho, main chahta hoon ki tere har birthday par tere chehre par ek pyari si smile ho aur tujhe ye ehsaas ho ki tu kitni special hai.\n\nI wish tera aane wala har saal pichhle saal se zyada beautiful ho. Love you so much, Mahi! ❤️🫶🏻`;
 
       const rawVideoUrl = document.getElementById("videoUrl").value.trim();
       if (rawVideoUrl) {
@@ -1470,6 +1481,24 @@
 
       // STEP 6: The Special One (Video Surprise)
       if (state.step === 5) {
+        const isEmbedUrl = /^https?:\/\/(drive\.google\.com|www\.youtube\.com|youtube\.com|player\.vimeo\.com)/i.test(state.videoUrl);
+        const videoElementHtml = isEmbedUrl
+          ? `<iframe
+              src="${escapeHtml(state.videoUrl)}"
+              title="Happy Birthday ${safeName} Video"
+              allow="encrypted-media"
+              allowfullscreen
+              loading="lazy">
+            </iframe>`
+          : `<video
+              src="${escapeHtml(state.videoUrl)}"
+              controls
+              playsinline
+              preload="metadata"
+              title="Happy Birthday ${safeName} Video">
+              Your browser does not support the video tag.
+            </video>`;
+
         container.innerHTML = `
           <div class="date-tag">🎬 Step 6 of 6 • The Special One</div>
           
@@ -1487,13 +1516,7 @@
               <p>A little surprise, made with all my love.</p>
 
               <div class="video-container">
-                <iframe
-                  src="${escapeHtml(state.videoUrl)}"
-                  title="Happy Birthday ${safeName} Video"
-                  allow="encrypted-media"
-                  allowfullscreen
-                  loading="lazy">
-                </iframe>
+                ${videoElementHtml}
               </div>
 
               <h2>You Will Always Be Special ❤️</h2>
